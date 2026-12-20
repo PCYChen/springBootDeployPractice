@@ -1,0 +1,11 @@
+# Build output
+target/
+build/
+deployment.zip
+build.log
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
