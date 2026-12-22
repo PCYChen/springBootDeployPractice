@@ -12,7 +12,12 @@ i=0
 while [ $i -lt 15 ]; do
     if ! kill -0 "$PID" 2>/dev/null; then
         rm -f app.pid
-        echo "stopped (PID $PID)"
+        RESULT=$(curl -s --max-time 2 "http://localhost:$PORT/test")
+        if [ "$RESULT" = "success" ]; then
+            echo "FAILED: PID $PID stopped but GET /test still returns success"
+            exit 1
+        fi
+        echo "stopped (PID $PID), GET /test no longer responds"
         exit 0
     fi
     i=$((i + 1))
